@@ -44,7 +44,7 @@ Nothing here is hidden. This is the complete list.
 **What `/automaqa:setup` installs on your machine** (it asks Claude to run these commands,
 which you approve through Claude's normal permission prompts):
 
-- `npm install` of `@playwright/test`, `typescript`, `ts-node`, `@types/node` and `xlsx` in *your*
+- `npm install` of `@playwright/test`, `typescript`, `ts-node`, `@types/node`, `xlsx` and `exceljs`, all at exact pinned versions, in *your*
   project, and `npx playwright install chromium` (downloads a Chromium build).
 - Web scope only needs Node.js. Mobile scope also needs Java 17+ and the Maestro CLI.
   On macOS and Linux it is installed with Homebrew (`brew install mobile-dev-inc/tap/maestro`);
@@ -54,7 +54,9 @@ which you approve through Claude's normal permission prompts):
 - Registers MCP servers with Claude Code: `claude mcp add --scope user maestro maestro mcp`
   (user scope, so it applies to all your projects), and installs the Chrome DevTools MCP
   plugin (`claude plugin install chrome-devtools-mcp`). Both load after you restart Claude Code. Skip mobile or web scope to skip the
-  matching registration.
+  matching registration. Maestro and the Chrome DevTools MCP plugin are installed through
+  Homebrew/Scoop and `claude plugin install`, so unlike the npm packages they are **not
+  version-pinned**: you get whatever those channels serve when you run setup.
 - Copies template files from this plugin into your project: `playwright.config.ts`,
   `tests/versioned-reporter.ts`, `pages/support/healing-locator.ts`,
   `tests/support/flake-store.ts` and `quarantine.ts`.
@@ -135,7 +137,7 @@ More answers are in the full
 Node.js LTS (the API test scripts use the built-in `fetch`, so use a current LTS). `scan`,
 `language-check` and `test-report` use the Playwright and Chromium that `/automaqa:setup web`
 installs; scanning your signed-in browser also needs Chrome started with remote debugging, which
-setup prepares. `scan-to-cases` writes its Excel workbook with the `xlsx` package setup already
+setup prepares. `scan-to-cases` writes its Excel workbook with the `exceljs` package setup
 installs. `api-collection-test` needs no extra packages. For mobile: Java 17+, Maestro, and a booted emulator, simulator or device.
 Python is not required.
 

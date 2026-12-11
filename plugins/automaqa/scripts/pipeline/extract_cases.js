@@ -300,7 +300,7 @@ function parseExcel(filePath) {
   try {
     XLSX = require('xlsx');
   } catch {
-    fatal('Excel input needs the xlsx package. Run: npm install xlsx');
+    fatal('Excel input needs the xlsx package. Run: npm install --save-exact xlsx@0.18.5');
   }
 
   let wb;

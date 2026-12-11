@@ -86,7 +86,7 @@ Detection picked the wrong parser. Force it: `--format=csv`, `markdown`, `gherki
 `yaml`, `xml`, `json`, `text` or `xlsx`.
 
 **`ERROR: Excel input needs the xlsx package`.**
-Run `npm install xlsx` in your project. Only Excel needs it.
+Run `npm install --save-exact xlsx@0.18.5` in your project. Only Excel needs it.
 
 ## Page objects and self-healing
 

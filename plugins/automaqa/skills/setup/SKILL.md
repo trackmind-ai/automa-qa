@@ -88,20 +88,22 @@ npm install
 **If it does not exist** — initialise the project and install required packages:
 ```bash
 npm init -y
-npm install --save-dev @playwright/test typescript ts-node
-npm install xlsx
+npm install --save-dev --save-exact @playwright/test@1.64.1 typescript@5.9.3 ts-node@10.9.2 @types/node@22.20.5
+npm install --save-exact xlsx@0.18.5 exceljs@4.4.0
 ```
 
 The `package.json` must contain:
 ```json
 {
   "devDependencies": {
-    "@playwright/test": "^1.60.0",
-    "ts-node": "^10.9.2",
-    "typescript": "^5.0.0"
+    "@playwright/test": "1.64.1",
+    "@types/node": "22.20.5",
+    "ts-node": "10.9.2",
+    "typescript": "5.9.3"
   },
   "dependencies": {
-    "xlsx": "^0.18.5"
+    "exceljs": "4.4.0",
+    "xlsx": "0.18.5"
   }
 }
 ```
@@ -230,7 +232,7 @@ Verify TypeScript can resolve Node globals — the helper and reporter both use 
 node -e "require.resolve('@types/node'); console.log('@types/node OK')"
 ```
 
-If that fails, run `npm install --save-dev @types/node`.
+If that fails, run `npm install --save-dev --save-exact @types/node@22.20.5`.
 
 ### 5d — Copy the test-health helpers
 
@@ -392,7 +394,7 @@ export default defineConfig({
 
 ---
 
-## Step 6: Verify xlsx (SheetJS) is installed _(always — needed if any input is Excel)_
+## Step 6: Verify xlsx (SheetJS) and exceljs are installed _(always — xlsx for Excel input, exceljs for scan-to-cases)_
 
 The intake script (`scripts/pipeline/extract_cases.js`) is pure JavaScript — no Python required. It reads Excel, CSV/TSV, JSON, Markdown, Gherkin, YAML, XML, and plain text; only the Excel path needs the `xlsx` package.
 
@@ -403,7 +405,17 @@ node -e "require('xlsx'); console.log('xlsx OK')"
 
 If that fails:
 ```bash
-npm install xlsx
+npm install --save-exact xlsx@0.18.5
+```
+
+`scan-to-cases` writes its review workbook with `exceljs` (`scripts/pipeline/write_cases_xlsx.js`):
+```bash
+node -e "require('exceljs'); console.log('exceljs OK')"
+```
+
+If that fails:
+```bash
+npm install --save-exact exceljs@4.4.0
 ```
 
 ---
@@ -631,6 +643,7 @@ Node.js                  [OK] v20.x
 npm                      [OK] v10.x
 npm install              [OK]         package.json deps installed
 xlsx (SheetJS)           [OK]         Excel pipeline (no Python needed)
+exceljs                  [OK]         scan-to-cases workbook writer
 Playwright               [OK] v1.x
 Playwright browsers      [OK] Chromium
 playwright.config.ts     [OK]

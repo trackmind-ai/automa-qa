@@ -31,7 +31,8 @@ listing every component and its state. Read that table — it is the authoritati
 | Component | Notes |
 |---|---|
 | Node.js | LTS, from [nodejs.org](https://nodejs.org). Provides `npm` and `npx`. |
-| `@playwright/test` | Installed as a dev dependency in your project. |
+| `@playwright/test`, `typescript`, `ts-node`, `@types/node` | Installed as exact-pinned dev dependencies in your project (Playwright 1.64.1, TypeScript 5.9.3, ts-node 10.9.2, @types/node 22.20.5). |
+| `xlsx`, `exceljs` | Installed as exact-pinned dependencies (0.18.5 and 4.4.0): `xlsx` reads Excel test cases, `exceljs` writes the `scan-to-cases` workbook. |
 | Chromium driver | `npx playwright install chromium`. |
 | Chrome DevTools MCP | Required for live verification. Must be installed in Claude Code. |
 
@@ -43,6 +44,8 @@ listing every component and its state. Read that table — it is the authoritati
 | Java 17+ | Required by Maestro. [Eclipse Temurin](https://adoptium.net) LTS. On Windows, tick "Set JAVA_HOME". |
 | Maestro MCP | `claude mcp add --scope user maestro maestro mcp`. |
 | A booted device | An Android emulator, iOS simulator, or connected device. |
+
+Maestro and the Chrome DevTools MCP plugin are installed through Homebrew/Scoop and `claude plugin install`, so they are not version-pinned.
 
 Python is **not** required. The Excel pipeline is pure Node.js.
 

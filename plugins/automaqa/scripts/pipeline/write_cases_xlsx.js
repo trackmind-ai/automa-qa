@@ -27,7 +27,7 @@
  *   ]
  * }
  *
- * Needs the `exceljs` package: npm install exceljs   (in the user's project).
+ * Needs the `exceljs` package: npm install --save-exact exceljs@4.4.0   (in the user's project).
  */
 'use strict';
 const fs = require('fs');
@@ -39,7 +39,7 @@ function loadExcelJS() {
   for (const base of [path.join(process.cwd(), 'noop.js'), __filename]) {
     try { return createRequire(base)('exceljs'); } catch (_) { /* try next */ }
   }
-  console.error('ERROR: the exceljs package is missing. Run: npm install exceljs   (in your project folder)');
+  console.error('ERROR: the exceljs package is missing. Run: npm install --save-exact exceljs@4.4.0   (in your project folder)');
   process.exit(3);
 }
 

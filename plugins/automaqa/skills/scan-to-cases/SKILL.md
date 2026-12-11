@@ -140,7 +140,7 @@ node "${CLAUDE_PLUGIN_ROOT}/scripts/pipeline/write_cases_xlsx.js" <cases.json> <
 ```
 
 The input format is documented at the top of that script (`sheets[].name`, `sheets[].title`, `sheets[].cases[]` with `id`, `type`, `scenario`, `precondition`, `test_data`, `steps`, `expected`, `approval`).
-It needs `exceljs`; if the script reports it missing, run `npm install exceljs` in the user's project (Node only, never Python), then run it again.
+It needs `exceljs`; if the script reports it missing, run `npm install --save-exact exceljs@4.4.0` in the user's project (Node only, never Python), then run it again.
 The script rejects duplicate IDs and cases without an ID. Show the user its summary line (cases written, run vs approval-required).
 
 ## Step 6: Reconcile and report
