@@ -1,0 +1,170 @@
+{
+  "meta": {
+    "collection": "Demo Orders API (synthetic)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "generatedAt": "2026-12-11T13:34:23.473Z",
+    "requests": 3,
+    "byMethod": {
+      "GET": 1,
+      "POST": 1,
+      "DELETE": 1
+    },
+    "byKind": {
+      "read": 1,
+      "write": 1,
+      "destructive": 1
+    },
+    "sensitive": 0,
+    "withExpectations": 1,
+    "collectionFile": "<workdir>\\06-input.postman_collection.json"
+  },
+  "aliases": {},
+  "order": [
+    "r001",
+    "r002",
+    "r003"
+  ],
+  "inputs": [
+    {
+      "name": "baseUrl",
+      "category": "base",
+      "secret": false,
+      "status": "provided",
+      "source": "collection",
+      "usedBy": 3,
+      "usedIn": [
+        "List orders",
+        "Create order",
+        "Delete order"
+      ],
+      "explicitProducers": [],
+      "inferredProducers": [],
+      "aliasesFrom": []
+    }
+  ],
+  "lint": [
+    {
+      "level": "info",
+      "code": "weak-expectations",
+      "message": "2 of 3 requests have neither a test script nor a saved example — they are checked for a 2xx status only",
+      "requests": []
+    }
+  ],
+  "requests": [
+    {
+      "id": "r001",
+      "index": 0,
+      "folder": "",
+      "name": "List orders",
+      "path": "List orders",
+      "method": "GET",
+      "urlRaw": "{{baseUrl}}/orders",
+      "query": [],
+      "pathVars": [],
+      "headers": [],
+      "body": null,
+      "auth": {
+        "type": "none"
+      },
+      "kind": "read",
+      "phase": 0,
+      "sensitive": false,
+      "tokenEndpoint": false,
+      "classReasons": [],
+      "needs": [
+        "baseUrl"
+      ],
+      "explicitProduces": [],
+      "inferredProduces": [],
+      "expected": {
+        "codes": [],
+        "source": "default",
+        "documented": []
+      },
+      "shape": null,
+      "placeholders": [],
+      "files": [],
+      "hasTests": true
+    },
+    {
+      "id": "r002",
+      "index": 1,
+      "folder": "",
+      "name": "Create order",
+      "path": "Create order",
+      "method": "POST",
+      "urlRaw": "{{baseUrl}}/orders",
+      "query": [],
+      "pathVars": [],
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mode": "raw",
+        "raw": "{\"item\":\"mug\",\"qty\":1}"
+      },
+      "auth": {
+        "type": "none"
+      },
+      "kind": "write",
+      "phase": 1,
+      "sensitive": false,
+      "tokenEndpoint": false,
+      "classReasons": [],
+      "needs": [
+        "baseUrl"
+      ],
+      "explicitProduces": [],
+      "inferredProduces": [],
+      "expected": {
+        "codes": [],
+        "source": "default",
+        "documented": []
+      },
+      "shape": null,
+      "placeholders": [],
+      "files": [],
+      "hasTests": false
+    },
+    {
+      "id": "r003",
+      "index": 2,
+      "folder": "",
+      "name": "Delete order",
+      "path": "Delete order",
+      "method": "DELETE",
+      "urlRaw": "{{baseUrl}}/orders/1",
+      "query": [],
+      "pathVars": [],
+      "headers": [],
+      "body": null,
+      "auth": {
+        "type": "none"
+      },
+      "kind": "destructive",
+      "phase": 3,
+      "sensitive": false,
+      "tokenEndpoint": false,
+      "classReasons": [
+        "DELETE method"
+      ],
+      "needs": [
+        "baseUrl"
+      ],
+      "explicitProduces": [],
+      "inferredProduces": [],
+      "expected": {
+        "codes": [],
+        "source": "default",
+        "documented": []
+      },
+      "shape": null,
+      "placeholders": [],
+      "files": [],
+      "hasTests": false
+    }
+  ]
+}

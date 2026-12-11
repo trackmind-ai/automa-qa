@@ -1,0 +1,67 @@
+{
+  "source_file": "02-input.md",
+  "source_format": "markdown",
+  "features": [
+    {
+      "name": "Shopping cart",
+      "raw_columns": [
+        "ID",
+        "Type",
+        "Scenario",
+        "Steps",
+        "Expected"
+      ],
+      "test_cases": [
+        {
+          "id": "CART_001",
+          "type": "Positive",
+          "scenario": "Add one item",
+          "steps": "Open an item page; click Add to cart",
+          "expected": "The cart badge shows 1",
+          "precondition": "",
+          "test_data": ""
+        },
+        {
+          "id": "CART_002",
+          "type": "Positive",
+          "scenario": "Remove an item",
+          "steps": "Open the cart; click Remove on the item",
+          "expected": "The cart is empty and shows \"Your cart is empty\"",
+          "precondition": "",
+          "test_data": ""
+        },
+        {
+          "id": "CART_003",
+          "type": "Boundary",
+          "scenario": "Quantity of 0",
+          "steps": "Open the cart; set quantity to 0",
+          "expected": "The item is removed or the field is rejected",
+          "precondition": "",
+          "test_data": ""
+        }
+      ]
+    },
+    {
+      "name": "Checkout",
+      "raw_columns": [
+        "ID",
+        "Type",
+        "Scenario",
+        "Steps",
+        "Expected"
+      ],
+      "test_cases": [
+        {
+          "id": "CHK_001",
+          "type": "Positive",
+          "scenario": "Pay with a test card",
+          "steps": "Open checkout; enter the test card 4242 4242 4242 4242; click Pay",
+          "expected": "The order confirmation page opens",
+          "precondition": "",
+          "test_data": ""
+        }
+      ]
+    }
+  ],
+  "warnings": []
+}

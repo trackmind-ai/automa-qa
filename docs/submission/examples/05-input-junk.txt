@@ -1,0 +1,3 @@
+The quick brown fox jumps over the lazy dog.
+Nothing here looks like a test case.
+This file has no table, no steps and no expected results.

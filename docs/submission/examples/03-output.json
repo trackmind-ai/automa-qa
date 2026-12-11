@@ -1,0 +1,46 @@
+{
+  "source_file": "03-input.json",
+  "source_format": "json",
+  "features": [
+    {
+      "name": "Search",
+      "raw_columns": [],
+      "test_cases": [
+        {
+          "id": "SRCH_001",
+          "type": "Positive",
+          "scenario": "Search finds an existing product",
+          "precondition": "The catalogue has a product named Blue Mug",
+          "steps": "1. Open the home page\n2. Type 'Blue Mug' and press Enter",
+          "expected": "The search box is visible\nThe results list shows Blue Mug",
+          "test_data": ""
+        },
+        {
+          "id": "SRCH_002",
+          "type": "Negative",
+          "scenario": "Search for a product that does not exist",
+          "steps": "1. Type 'zzzzzz' and press Enter",
+          "expected": "The page shows 'No results found'",
+          "precondition": "",
+          "test_data": ""
+        }
+      ]
+    },
+    {
+      "name": "Profile",
+      "raw_columns": [],
+      "test_cases": [
+        {
+          "id": "PROF_001",
+          "type": "Positive",
+          "scenario": "Change the display name",
+          "steps": "1. Open Profile and change Display name to 'Sam'",
+          "expected": "A saved message appears",
+          "precondition": "",
+          "test_data": ""
+        }
+      ]
+    }
+  ],
+  "warnings": []
+}
