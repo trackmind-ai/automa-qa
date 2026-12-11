@@ -7,8 +7,6 @@ All notable changes to this project are documented here. The format follows
 ## [Unreleased]
 
 ### Changed
-- Plugin README rewritten to the Trackmind Submission Standard: benefits with measured numbers, install with tested versions, first three things to try, what it runs/sends/fetches, data handling and limits. It links the demo video and corrects the `scan-to-cases` dependency (it needs `exceljs`, which `/automaqa:setup` does not install yet).
-- Added `docs/submission/`: the POC, a data-handling note, a demo storyboard and 6 worked examples with real output (3 good test-case files, 2 refused inputs, 1 API dry run that blocked both write requests).
 - The `argument-hint` value in the frontmatter of all 9 skills that have one is now a double-quoted string. Unquoted `[...]` values were read as YAML lists, and the plugin directory's check flagged `scan` and `setup` as "File not plain". The hints display exactly as before.
 
 ## [0.1.5] — 2026-11-17

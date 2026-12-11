@@ -1,2 +1,0 @@
-ERROR: No test cases found. Provide a table, a JSON array, Gherkin scenarios, or headings of the form "## TC_001 - Verify ..." with "Steps:"/"Expected:" lines.
-[exit code: 1]

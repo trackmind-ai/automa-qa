@@ -1,9 +1,0 @@
-  skip  r001 GET    List orders — dry-run: would send
-  skip  r002 POST   Create order — blocked: write request in read-only mode (use --mode full on a test environment)
-  skip  r003 DELETE Delete order — blocked: write request in read-only mode (use --mode full on a test environment)
-
-3 requests: 0 passed, 0 warnings, 0 failed, 0 errors, 3 skipped (0.0s)
-Dry run: would send now: 1 | would send only if upstream calls succeed: 0 | blocked: 2 | missing input: 0 | invalid: 0
-Report: <workdir>\out\reports\api-report-2026-12-11T13-34-23-587Z.html
-Data:   <workdir>\out\results.json
-[exit code: 0]
