@@ -6,7 +6,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+- `/automaqa:setup` now installs and verifies `exceljs`, which `scan-to-cases` needs to write its workbook. Previously only `xlsx` was installed, so `scan-to-cases` failed on a fresh install.
+
 ### Changed
+- Setup's npm installs are pinned to exact versions: `@playwright/test` 1.64.1, `typescript` 5.9.3, `ts-node` 10.9.2, `@types/node` 22.20.5, `xlsx` 0.18.5, `exceljs` 4.4.0. `package.json` matches. Maestro and the Chrome DevTools MCP plugin cannot be pinned this way, and the docs now say so.
 - The `argument-hint` value in the frontmatter of all 9 skills that have one is now a double-quoted string. Unquoted `[...]` values were read as YAML lists, and the plugin directory's check flagged `scan` and `setup` as "File not plain". The hints display exactly as before.
 
 ## [0.1.5] — 2026-11-17

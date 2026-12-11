@@ -100,7 +100,7 @@ Only Excel needs a package. Everything else uses the Node standard library.
 ```bash
 node -e "require('xlsx'); console.log('xlsx OK')"
 ```
-If it fails, run `npm install` in the user's project directory (or `npm install xlsx`).
+If it fails, run `npm install` in the user's project directory (or `npm install --save-exact xlsx@0.18.5`).
 
 **For every other format:** no check needed — proceed.
 
